@@ -132,7 +132,7 @@ private fun exportCsv(c:Context,from:String,to:String):Uri?{
  var selected by remember{mutableStateOf<AppUsage?>(null)}
  var callGranted by remember{mutableStateOf(ContextCompat.checkSelfPermission(c,Manifest.permission.READ_CALL_LOG)==PackageManager.PERMISSION_GRANTED)}
  val permission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){callGranted=it;refresh++}
- val access=hasUsage(c);val start=trackingStart(c);if(access)sync(c,start)
+ val access=hasUsage(c);val start=trackingStart(c);remember(access,refresh){if(access)sync(c,start);true}
  val range=periodRange(period,start);val fromKey=dayKey(range.first);val toKey=dayKey(range.second)
  val daily=Store.db().days(fromKey,toKey)
  val trackedDays=maxOf(1,((range.second-range.first)/86400000L)+1)
