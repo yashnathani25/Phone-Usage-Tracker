@@ -117,6 +117,7 @@ private fun exportCsv(c:Context,from:String,to:String):Uri?{
  val rows=Store.db().days(from,to);val text=buildString{
  append("Date,Total usage,Unlocks\n")
  rows.forEach{append("${it.day},${it.millis},${it.unlocks}\n")}
+ append("Average per tracked day,${if(rows.isNotEmpty()) rows.sumOf{it.millis}/rows.size else 0},${if(rows.isNotEmpty()) rows.sumOf{it.unlocks}/rows.size else 0}\n")
  append("\nApp usage by day\nDate,App,Package,Usage\n")
  rows.forEach{r->Store.db().apps(r.day,r.day).forEach{val safeName=it.name.replace(","," ").replace("\"","");append("${r.day},${safeName},${it.packageName},${it.millis}\n")}}
  }
