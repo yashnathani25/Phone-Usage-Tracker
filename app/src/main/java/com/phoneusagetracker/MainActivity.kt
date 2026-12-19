@@ -36,7 +36,7 @@ class MainActivity:ComponentActivity(){
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{PhoneUsageApp()}}
 }
 
-object Store:android.database.sqlite.SQLiteOpenHelperHolder {
+object Store {
  private lateinit var helper:TrackerDb
  fun init(c:Context){if(!::helper.isInitialized)helper=TrackerDb(c.applicationContext)}
  fun db()=helper
