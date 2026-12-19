@@ -145,7 +145,7 @@ private fun exportCsv(c:Context,from:String,to:String):Uri?{
  if(selected==null){
  item{Text("Your time, made visible.",style=MaterialTheme.typography.bodyMedium)}
  item{Row(horizontalArrangement=Arrangement.spacedBy(4.dp)){listOf("Today","Week","Month","Year","All time").forEach{FilterChip(selected=period==it,onClick={period=it},label={Text(it)})}}}
- item{Card{Column(Modifier.padding(18.dp)){Text("Total app usage");Text(fmt(total),style=MaterialTheme.typography.headlineLarge);Text("Average per tracked calendar day: ${fmt(avg)}");Text("${trackedDays} calendar days in this period",style=MaterialTheme.typography.bodySmall)}}}
+ item{Card{Column(Modifier.padding(18.dp)){Text("Total app usage");Text(fmt(total),style=MaterialTheme.typography.headlineLarge);Text("Average per tracked calendar day: ${fmt(avg)}");Text("${daily.size} tracked days in this period",style=MaterialTheme.typography.bodySmall);if(period=="Year"||period=="All time")Text("Equivalent to ${String.format(Locale.US,"%.1f",total.toDouble()/86400000.0)} full days",style=MaterialTheme.typography.bodySmall)}}}
  item{Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){StatCard("Unlocks",daily.sumOf{it.unlocks.toLong()}.toString(),Modifier.weight(1f));StatCard("Daily average",String.format(Locale.US,"%.1f",daily.sumOf{it.unlocks}.toDouble()/trackedDays),Modifier.weight(1f))}}
  item{Text("App usage",style=MaterialTheme.typography.titleLarge)}
  if(!access)item{Card{Column(Modifier.padding(16.dp)){Text("Enable Usage Access in Android settings to read app activity.");Button(onClick={c.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))}){Text("Grant usage access")}}}}
