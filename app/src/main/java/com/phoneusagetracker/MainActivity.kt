@@ -135,7 +135,7 @@ private fun exportCsv(c:Context,from:String,to:String):Uri?{
  val access=hasUsage(c);val start=trackingStart(c);remember(access,refresh){if(access)sync(c,start);true}
  val range=periodRange(period,start);val fromKey=dayKey(range.first);val toKey=dayKey(range.second)
  val daily=Store.db().days(fromKey,toKey)
- val trackedDays=maxOf(1,((range.second-range.first)/86400000L)+1)
+ val trackedDays=maxOf(1,daily.size.toLong())
  val total=daily.sumOf{it.millis};val avg=total/trackedDays
  val apps=Store.db().apps(fromKey,toKey)
  val callStats=calls(c,range.first,plusDays(range.second,1))
