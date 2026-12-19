@@ -118,7 +118,7 @@ private fun exportCsv(c:Context,from:String,to:String):Uri?{
  append("Date,Total usage,Unlocks\n")
  rows.forEach{append("${it.day},${it.millis},${it.unlocks}\n")}
  append("\nApp usage by day\nDate,App,Package,Usage\n")
- rows.forEach{r->Store.db().apps(r.day,r.day).forEach{append("${r.day},\"${it.name.replace("\"","")}\"",${it.packageName},${it.millis}\n")}}
+ rows.forEach{r->Store.db().apps(r.day,r.day).forEach{val safeName=it.name.replace(","," ").replace("\"","");append("${r.day},${safeName},${it.packageName},${it.millis}\n")}}
  }
  val f=java.io.File(c.cacheDir,"phone-usage-${from}-to-${to}.csv");f.writeText(text)
  return androidx.core.content.FileProvider.getUriForFile(c,c.packageName+".provider",f)
