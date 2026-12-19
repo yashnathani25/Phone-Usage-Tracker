@@ -110,7 +110,7 @@ private fun calls(c:Context,from:Long,to:Long):CallStats{
   CallLog.Calls.INCOMING_TYPE->{incoming++;secs+=cur.getLong(1)}
   CallLog.Calls.OUTGOING_TYPE->{outgoing++;secs+=cur.getLong(1)}
   CallLog.Calls.MISSED_TYPE,CallLog.Calls.REJECTED_TYPE->{missed++}
- }}}}
+ }}}
  return CallStats(incoming,outgoing,missed,secs)
 }
 private fun exportCsv(c:Context,from:String,to:String):Uri?{
